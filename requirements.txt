@@ -1,1 +1,4 @@
 python-dotenv==1.2.2
+google-genai==2.18.1
+pypdf==6.16.1
+chromadb==1.5.9

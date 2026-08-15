@@ -4,6 +4,10 @@ venv/
 env/
 ENV/
 
+# Local document data (personal PDFs, generated vector database)
+data/
+chroma_db/
+
 # Python cache files
 __pycache__/
 *.py[cod]
