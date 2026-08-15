@@ -42,6 +42,20 @@ python main.py
 
 On first run (or whenever `data/` has an unindexed PDF), the app ingests and embeds it into ChromaDB. On later runs, it reuses the existing indexed data instead of reprocessing the PDF. Ask questions at the prompt; type `exit` or `quit` to close.
 
+## Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### Document Uploaded
+
+![Document Uploaded](screenshots/document-uploaded.png)
+
+### Asking Questions
+
+![Asking Questions](screenshots/question-answer.png)
+
 ## Status
 
 Core pipeline complete: PDF ingestion, chunking, embeddings, persistent vector storage, retrieval, and grounded answer generation with source page/chunk citations.
