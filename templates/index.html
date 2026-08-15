@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Personal Document RAG</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>PERSONAL DOCUMENT RAG</h1>
+
+    <section id="upload-section">
+      <form id="upload-form">
+        <input type="file" id="pdf-input" name="pdf" accept="application/pdf">
+        <button type="submit">Upload PDF</button>
+      </form>
+      <p id="upload-loading" class="loading hidden">Processing PDF: extracting text, chunking, and generating embeddings...</p>
+      <p id="upload-error" class="error hidden"></p>
+
+      <div id="document-status" class="{{ 'hidden' if not ready }}">
+        <p>Document: <span id="document-name">{{ filename or '' }}</span></p>
+        <p>Status: <span id="document-ready-label">{{ 'Ready' if ready else '' }}</span></p>
+      </div>
+    </section>
+
+    <section id="ask-section">
+      <form id="ask-form">
+        <input type="text" id="question-input" placeholder="Ask a question about your document..." autocomplete="off">
+        <button type="submit">Ask</button>
+      </form>
+      <p id="ask-loading" class="loading hidden">Generating answer...</p>
+      <p id="ask-error" class="error hidden"></p>
+    </section>
+
+    <section id="answer-section" class="hidden">
+      <h2>Answer:</h2>
+      <hr>
+      <p id="answer-text"></p>
+
+      <h3>Sources:</h3>
+      <ul id="sources-list"></ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -31,6 +31,18 @@ def get_or_create_collection(client):
         raise RuntimeError(f"Failed to open or create ChromaDB collection '{COLLECTION_NAME}'. {e}") from e
 
 
+def reset_collection(client):
+    """Deletes the collection if it exists and creates a fresh, empty one.
+    Used when a new document is uploaded, so chunks from a previous
+    document can't mix with the new one."""
+    try:
+        client.delete_collection(name=COLLECTION_NAME)
+    except Exception:
+        pass  # collection didn't exist yet, nothing to delete
+
+    return get_or_create_collection(client)
+
+
 def build_chunk_id(pdf_stem, chunk):
     """Deterministic ID so re-ingesting the same document maps to the same
     records instead of creating duplicates."""

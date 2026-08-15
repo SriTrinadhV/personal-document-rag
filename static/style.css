@@ -1,0 +1,57 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 0 16px;
+  color: #222;
+}
+
+h1 {
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+}
+
+section {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+#question-input {
+  flex: 1;
+  padding: 8px;
+}
+
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.loading {
+  color: #666;
+  font-style: italic;
+}
+
+.error {
+  color: #b00020;
+}
+
+.hidden {
+  display: none;
+}
+
+#document-status {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f4f4f4;
+  border-radius: 4px;
+}
+
+#sources-list {
+  padding-left: 20px;
+}
